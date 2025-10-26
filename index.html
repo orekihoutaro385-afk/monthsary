@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary!</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;500;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0 0%, #ffd6eb 50%, #fff0f8 100%);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .floating-hearts span {
+        position: absolute;
+        bottom: -10%;
+        font-size: 2rem;
+        color: rgba(255, 105, 180, 0.5);
+        animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .title {
+        text-align: center;
+        font-size: 3em;
+        color: #ff4f91;
+        margin-bottom: 5px;
+        font-family: 'Dancing Script', cursive;
+        text-shadow: 2px 2px 8px rgba(255, 0, 128, 0.2);
+        z-index: 2;
+        position: relative;
+    }
+
+    .heart {
+        text-align: center;
+        font-size: 3.5em;
+        color: #ff1493;
+        margin-bottom: 20px;
+        transition: transform 0.3s, text-shadow 0.3s;
+        cursor: pointer;
+        z-index: 2;
+        position: relative;
+    }
+
+    .heart:hover {
+        transform: scale(1.2);
+        text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+    }
+
+    .container {
+        position: relative;
+        width: 85%;
+        max-width: 900px;
+        background: rgba(255,255,255,0.9);
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(255, 105, 180, 0.2);
+        padding: 40px 100px 40px 40px;
+        display: flex;
+        align-items: flex-start;
+        gap: 40px;
+        z-index: 2;
+    }
+
+    .letter-box {
+        flex: 1;
+        text-align: left;
+        color: #444;
+        font-size: 1.1em;
+        line-height: 1.8;
+    }
+
+    .hidden-paragraph {
+        display: none;
+        margin-bottom: 20px;
+        animation: fadeIn 0.8s ease forwards;
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.5em;
+        color: #ff4f91;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ily-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+        font-weight: bold;
+        font-size: 3em;
+        color: #ff69b4;
+        cursor: pointer;
+        user-select: none;
+        font-family: 'Dancing Script', cursive;
+        text-shadow: 1px 1px 8px rgba(255, 0, 128, 0.2);
+    }
+
+    .ily-letter:hover {
+        color: #ff1493;
+        transform: scale(1.2);
+        transition: 0.3s;
+        text-shadow: 0 0 15px #ff69b4;
+    }
+
+    /* Gift box styles */
+    .gift-box {
+        margin-top: 30px;
+        width: 120px;
+        height: 120px;
+        background: #ff69b4;
+        border-radius: 10px;
+        position: relative;
+        margin-left: auto;
+        margin-right: auto;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        transition: transform 0.3s ease;
+    }
+
+    .gift-box:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(255, 20, 147, 0.6);
+    }
+
+    .gift-lid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 25%;
+        background: #ff1493;
+        border-radius: 10px 10px 0 0;
+        transition: transform 0.5s ease;
+        transform-origin: bottom;
+    }
+
+    .gift-ribbon {
+        position: absolute;
+        top: 0;
+        left: 48%;
+        width: 4%;
+        height: 100%;
+        background: #fff;
+    }
+
+    .name-reveal {
+        display: none;
+        text-align: center;
+        margin-top: 20px;
+        font-size: 1.5em;
+        color: #ff1493;
+        font-weight: bold;
+        font-family: 'Dancing Script', cursive;
+        animation: fadeInName 0.8s ease forwards;
+    }
+
+    @keyframes fadeInName {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Popup message */
+    .popup {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(255, 105, 180, 0.95);
+        color: white;
+        padding: 20px 40px;
+        border-radius: 12px;
+        font-size: 1.8em;
+        font-family: 'Dancing Script', cursive;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+        animation: pop-up 0.5s ease-in-out;
+        z-index: 10;
+        text-shadow: 0 0 10px #fff;
+    }
+
+    @keyframes pop-up {
+        0% { opacity: 0; transform: translate(-50%, -60%); }
+        100% { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 1em;
+        color: #888;
+        font-family: 'Poppins', sans-serif;
+        z-index: 2;
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="floating-hearts">
+    <span style="left:10%; animation-delay:0s;">💖</span>
+    <span style="left:20%; animation-delay:2s;">💘</span>
+    <span style="left:40%; animation-delay:4s;">💞</span>
+    <span style="left:60%; animation-delay:1s;">💓</span>
+    <span style="left:80%; animation-delay:3s;">💗</span>
+</div>
+
+<div>
+    <h1 class="title"> My Loveyy Luvlab! 💖</h1>
+    <div class="heart" onclick="showPopup()">❤️</div>
+
+    <div class="container">
+        <div class="letter-box">
+            <p id="p1" class="hidden-paragraph">LOVEY NAKOOO i love youu so muchh luvlabbb as of now thank you so muchh sa libre kaon gabii loveyy i love it as inn lamii kauu luvlabb no joke lovey nakoo so much thankfull luvlab ayaw kabalaka sunod bawii ko loveyy dont worry hihi</p>
+            <p id="p2" class="hidden-paragraph">LOVEY sorry kauu kada mag away ta luvlab ahhh mapasakitan tikaa i wont make reasons bastaa gusto lng jud ko mag sorry ato luvlab ayaw kabalka love dinato ma utro PROMISE ahaahha lahi namod na promise ohmm</p>
+            <p id="p3" class="hidden-paragraph">LUVLABB sorry luvlab and thank you so much sa paghatag nako ug chancee as inn i love youu so muchh no exceptions tann kanang pagka malditqa nimo tanan luvlabb i love you so much unta dika mangitag lainn loveyy luvlabb HAPPY 14 Months of kakupalan and loveyy luvlabb mwauhhhh i love youu alwayss my luvlabb mwauhhh</p>
+
+            <!-- Gift Box -->
+            <div class="gift-box" onclick="openGift()">
+                <div class="gift-lid" id="giftLid"></div>
+                <div class="gift-ribbon"></div>
+            </div>
+            <div class="name-reveal" id="nameReveal">— IMONG LUVLABB NA KUPALL MWAUHHH 💌</div>
+        </div>
+
+        <!-- ILY Column -->
+        <div class="ily-column">
+            <div class="ily-letter" onclick="showParagraph('p1')">I</div>
+            <div class="ily-letter" onclick="showParagraph('p2')">L</div>
+            <div class="ily-letter" onclick="showParagraph('p3')">Y</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Forever by your side. 🌙
+    </div>
+</div>
+
+<!-- Pop-up -->
+<div class="popup" id="popupMessage">
+    Happy 14th Monthsary! 💞
+</div>
+
+<script>
+    function showPopup() {
+        const popup = document.getElementById("popupMessage");
+        popup.style.display = "block";
+        setTimeout(() => {
+            popup.style.display = "none";
+        }, 3000);
+    }
+
+    function showParagraph(id) {
+        const para = document.getElementById(id);
+        if (para.style.display !== "block") {
+            para.style.display = "block";
+        }
+    }
+
+    function openGift() {
+        const lid = document.getElementById("giftLid");
+        const nameReveal = document.getElementById("nameReveal");
+        lid.style.transform = "rotateX(120deg)";
+        setTimeout(() => {
+            nameReveal.style.display = "block";
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
